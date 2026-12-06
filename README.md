@@ -1,7 +1,7 @@
 # AI-Powered Automobile Damage Detection & Insurance Claim Assistant
 
 An end-to-end multimodal web application combining **YOLO26m-seg instance segmentation (960×960)**, **insurer-scoped ChromaDB Retrieval-Augmented Generation (RAG)**, **deterministic Indian Motor Tariff (IMT) claim estimation**, and an **AI Insurance Surveyor Assistant** built with Streamlit.
-Demo Link: https://car-damage-detection-4mpqt5erxoappbg5rjdvlmz.streamlit.app/
+
 ---
 
 ## Key Capabilities
