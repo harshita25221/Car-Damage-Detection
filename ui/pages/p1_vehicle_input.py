@@ -1,12 +1,12 @@
 """
 ui/pages/p1_vehicle_input.py
 
-Page 1: Vehicle Image Input
+Page 3: Vehicle Image Input
 - Upload Image (Drag & drop or browse)
 - Take Live Photo (real st.camera_input)
 - Select from Car-DD sample images gallery
 - Selected image preview & metadata card
-- Downstream invalidation and navigation
+- Downstream invalidation and navigation to Step 4 (Damage Detection)
 """
 
 from pathlib import Path
@@ -21,7 +21,7 @@ from ui.state import mark_step_completed, invalidate_image_dependents, set_step
 
 def render():
     render_page_title(
-        step_num=1,
+        step_num=3,
         title="Vehicle Image Input",
         subtitle="Upload an image, take a live photo, or select from sample images"
     )
@@ -62,7 +62,7 @@ def render():
                         "source": "Uploaded File"
                     }
                     invalidate_image_dependents()
-                    mark_step_completed(1, True)
+                    mark_step_completed(3, True)
                     st.success(f"Loaded: {uploaded.name}")
 
     # -------------------------------------------------------- Card B: Camera Input
@@ -93,7 +93,7 @@ def render():
                         "source": "Live Camera Capture"
                     }
                     invalidate_image_dependents()
-                    mark_step_completed(1, True)
+                    mark_step_completed(3, True)
                     st.success("Captured photo successfully!")
 
     # -------------------------------------------------------- Card C: Sample Images
@@ -141,7 +141,7 @@ def render():
                             "source": "Car-DD Benchmark Dataset"
                         }
                         invalidate_image_dependents()
-                        mark_step_completed(1, True)
+                        mark_step_completed(3, True)
                         st.success(f"Loaded sample: {chosen_sample}")
                         st.rerun()
             else:
@@ -186,11 +186,11 @@ def render():
                 """, unsafe_allow_html=True)
 
         render_nav_controls(
-            prev_step=None,
-            next_step=2,
+            prev_step=2,
+            next_step=4,
             next_label="Next: Damage Detection ➔",
             disabled_next=False
         )
     else:
         st.info("👆 Please upload an image, capture a live photo, or load a sample image above to proceed.")
-        render_nav_controls(prev_step=None, next_step=2, disabled_next=True)
+        render_nav_controls(prev_step=2, next_step=4, disabled_next=True)

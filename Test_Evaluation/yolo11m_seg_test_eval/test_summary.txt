@@ -1,0 +1,28 @@
+CarDD TEST-SET EVALUATION
+=======================================================
+Model: YOLO11m-seg
+Split: test
+Checkpoint: /content/drive/MyDrive/YOLO11m_Experiment/weights/best.pt
+Image size: 640
+Ultralytics version: 8.4.190
+PyTorch version: 2.11.0+cu130
+
+BOUNDING BOX METRICS
+-------------------------------------------------------
+Precision: 0.7928
+Recall: 0.7169
+F1: 0.7509
+mAP50: 0.7778
+mAP50-95: 0.6230
+
+SEGMENTATION MASK METRICS
+-------------------------------------------------------
+Precision: 0.7916
+Recall: 0.7158
+F1: 0.7497
+mAP50: 0.7704
+mAP50-95: 0.5751
+
+Box metrics evaluate bounding-box predictions.
+Mask metrics evaluate segmentation masks.
+These are test-set results, not training metrics.

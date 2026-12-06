@@ -1,0 +1,27 @@
+CarDD TEST-SET EVALUATION
+=======================================================
+Model: yolo26x_seg
+Split: test
+Image size: 640
+Ultralytics version: 8.4.190
+PyTorch version: 2.11.0+cu130
+
+BOUNDING BOX METRICS
+-------------------------------------------------------
+Precision: 0.7552
+Recall: 0.7133
+F1: 0.7315
+mAP50: 0.7668
+mAP50-95: 0.6073
+
+SEGMENTATION MASK METRICS
+-------------------------------------------------------
+Precision: 0.7582
+Recall: 0.7146
+F1: 0.7336
+mAP50: 0.7618
+mAP50-95: 0.5750
+
+Box metrics evaluate bounding-box predictions.
+Mask metrics evaluate segmentation predictions.
+Training loss curves are not calculated by test evaluation.

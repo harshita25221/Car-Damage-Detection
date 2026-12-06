@@ -6,7 +6,7 @@ Directly matches the visual structure and tokens of the reference UI.
 """
 
 import streamlit as st
-from ui.state import STEPS_METADATA, set_step, reset_all_state
+from ui import state
 
 
 def render_app_header():
@@ -64,8 +64,8 @@ def render_sidebar():
 
         st.markdown("<div style='font-size: 0.72rem; text-transform: uppercase; color: #64748B; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; padding-left: 6px;'>Navigation Steps</div>", unsafe_allow_html=True)
 
-        # Interactive Step Buttons (Styled cleanly through ui/styles.py)
-        for step in STEPS_METADATA:
+        # Interactive Step Buttons (Dynamically bound to state.STEPS_METADATA)
+        for step in state.STEPS_METADATA:
             num = step["num"]
             is_active = (num == current_step)
             is_done = st.session_state.step_completed.get(num, False)
@@ -80,13 +80,13 @@ def render_sidebar():
                 use_container_width=True,
                 type="primary" if is_active else "secondary"
             ):
-                set_step(num)
+                state.set_step(num)
                 st.rerun()
 
         # Footer Actions
         st.markdown("<div style='margin-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 0.75rem;'></div>", unsafe_allow_html=True)
         if st.button("🔄 Reset Entire Session", key="sidebar_reset_btn", use_container_width=True):
-            reset_all_state()
+            state.reset_all_state()
             st.rerun()
 
         st.caption("AI Automobile Damage & Claim Prototype • YOLO26m + RAG + Deterministic Engine")

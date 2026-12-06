@@ -13,6 +13,7 @@ import streamlit as st
 from ui.components import render_page_title, render_nav_controls
 from ui.state import mark_step_completed
 from llm.report import build_claim_report
+from ui.surveyor_chat import render_floating_surveyor_chat
 
 
 def render():
@@ -64,9 +65,9 @@ def render():
     chunks = st.session_state.retrieved_chunks or []
     mark_step_completed(9, True)
 
-    # Status pill: Claude vs Template
+    # Status pill: Groq vs Template
     used_llm = rep.get("used_llm", False)
-    engine_badge = '<span style="color: #24C8FF; background: rgba(36,200,255,0.12); padding: 4px 10px; border-radius: 9999px; font-weight: 600; font-size: 0.76rem;">🤖 Anthropic Claude 3.5</span>' if used_llm else '<span style="color: #F6B94B; background: rgba(246,185,75,0.12); padding: 4px 10px; border-radius: 9999px; font-weight: 600; font-size: 0.76rem;">⚡ Rule-Based Template Engine</span>'
+    engine_badge = '<span style="color: #24C8FF; background: rgba(36,200,255,0.12); padding: 4px 10px; border-radius: 9999px; font-weight: 600; font-size: 0.76rem;">⚡ Groq • GPT-OSS 120B</span>' if used_llm else '<span style="color: #F6B94B; background: rgba(246,185,75,0.12); padding: 4px 10px; border-radius: 9999px; font-weight: 600; font-size: 0.76rem;">⚡ Rule-Based Template Engine</span>'
 
     st.markdown(f"""
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
@@ -188,3 +189,6 @@ def render():
         next_label="Proceed to Final Report ➔",
         disabled_next=False
     )
+
+    # Floating Conversational AI Insurance Surveyor Chatbot
+    render_floating_surveyor_chat()

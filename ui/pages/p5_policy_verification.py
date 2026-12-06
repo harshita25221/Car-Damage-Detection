@@ -1,12 +1,12 @@
 """
 ui/pages/p5_policy_verification.py
 
-Page 5: Policy Verification
-- Compares extracted policy schedule facts against user-entered accident/vehicle details
+Page 2: Policy Verification
+- Compares extracted policy schedule facts against user-declared accident/claim details (FNOL)
 - Uses documents/verify.py
-- Left card: Extracted details
-- Right card: Verification status checklist (Match, Review, Mismatch)
-- Overall status banner and navigation to Page 6
+- Left card: Extracted details from policy schedule
+- Right card: Read-only claimant declarations & verification audit checklist
+- Overall status banner and navigation to Step 3 (Vehicle Image Input)
 """
 
 from datetime import date
@@ -19,28 +19,28 @@ from documents.verify import verify_schedule
 
 def render():
     render_page_title(
-        step_num=5,
+        step_num=2,
         title="Policy Verification",
-        subtitle="Matching extracted policy details with vehicle and accident information"
+        subtitle="Matching claimant declared details with extracted policy schedule facts"
     )
 
     if st.session_state.parsed_schedule is None:
-        st.warning("⚠️ No policy schedule extracted yet. Please upload or load a policy in Step 4.")
-        render_nav_controls(prev_step=4, next_step=None)
+        st.warning("⚠️ No policy schedule has been uploaded yet. Please return to Step 1.")
+        render_nav_controls(prev_step=1, next_step=None)
         return
 
     parsed = st.session_state.parsed_schedule
-    inputs = st.session_state.user_verification_input
+    inputs = st.session_state.user_verification_input or {}
 
     col_left, col_right = st.columns([1, 1])
 
-    # ------------------------------------------------ Left Card: Extracted Details
+    # ------------------------------------------------ Left Card: Extracted Details from Schedule
     with col_left:
         with st.container(border=True):
             st.markdown("""
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;">
-                <div class="card-title" style="margin: 0;">Extracted Policy Details</div>
-                <span style="color: #24C8FF; font-size: 0.75rem; background: rgba(36,200,255,0.12); padding: 3px 8px; border-radius: 4px;">From Policy Schedule</span>
+                <div class="card-title" style="margin: 0;">Extracted Policy Schedule Facts</div>
+                <span style="color: #24C8FF; font-size: 0.75rem; background: rgba(36,200,255,0.12); padding: 3px 8px; border-radius: 4px;">From PDF Document</span>
             </div>
             """, unsafe_allow_html=True)
 
@@ -65,39 +65,51 @@ def render():
 
             st.markdown("".join(detail_rows), unsafe_allow_html=True)
 
-    # ------------------------------------------------ Right Card: User Input & Verification
+    # ------------------------------------------------ Right Card: Read-Only Audit & Checks
     with col_right:
         with st.container(border=True):
             st.markdown("""
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;">
-                <div class="card-title" style="margin: 0;">Verification Check</div>
-                <span style="color: #15D99B; font-size: 0.75rem; background: rgba(21,217,155,0.12); padding: 3px 8px; border-radius: 4px;">Automated Consistency</span>
+                <div class="card-title" style="margin: 0;">Claimant Declarations & Audit</div>
+                <span style="color: #15D99B; font-size: 0.75rem; background: rgba(21,217,155,0.12); padding: 3px 8px; border-radius: 4px;">Locked & Verified 🔒</span>
             </div>
             """, unsafe_allow_html=True)
 
-            with st.expander("✏️ Edit User Verification Inputs", expanded=False):
-                u_name = st.text_input("Claimant Name", value=inputs.get("name", parsed.get("insured_name") or "Asha Verma"))
-                u_model = st.text_input("Claimant Vehicle Model", value=inputs.get("model", f"{parsed.get('vehicle_make','') or ''} {parsed.get('vehicle_model','') or ''}".strip() or "Maruti Suzuki Swift Vxi"))
-                u_age = st.number_input("Vehicle Age (Years)", min_value=0.0, max_value=25.0, value=float(inputs.get("age_years", 4.0)), step=0.5)
-                u_date = st.date_input("Date of Accident / Loss", value=inputs.get("accident_date", date(2026, 6, 15)))
+            # Read-only summary of claimant declared fields
+            decl_name = inputs.get("name", "Not Declared")
+            decl_model = inputs.get("model", "Not Declared")
+            decl_plate = inputs.get("plate", "Not Declared")
+            decl_date = inputs.get("accident_date", date(2026, 6, 15))
+            decl_time = inputs.get("accident_time", "14:30")
+            decl_loc = inputs.get("accident_location", "Delhi NCR")
+            decl_cause = inputs.get("cause", "Accidental collision")
 
-                inputs["name"] = u_name
-                inputs["model"] = u_model
-                inputs["age_years"] = u_age
-                inputs["accident_date"] = u_date
-                st.session_state.user_verification_input = inputs
+            st.markdown(f"""
+            <div style="background: #071426; border-radius: 8px; padding: 10px 14px; border: 1px solid rgba(36,200,255,0.12); margin-bottom: 12px;">
+                <div style="font-size: 0.75rem; text-transform: uppercase; color: #24C8FF; font-weight: 700; margin-bottom: 6px;">Submitted FNOL Declaration:</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 0.82rem;">
+                    <div><span style="color: #9AAEC9;">Claimant:</span> <strong style="color: #F4F7FF;">{decl_name}</strong></div>
+                    <div><span style="color: #9AAEC9;">Reg Plate:</span> <strong style="color: #F4F7FF;">{decl_plate}</strong></div>
+                    <div><span style="color: #9AAEC9;">Vehicle:</span> <strong style="color: #F4F7FF;">{decl_model}</strong></div>
+                    <div><span style="color: #9AAEC9;">Incident:</span> <strong style="color: #F4F7FF;">{decl_date} ({decl_time})</strong></div>
+                </div>
+                <div style="margin-top: 6px; font-size: 0.8rem; color: #9AAEC9; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 4px;">
+                    <span>Cause:</span> <strong style="color: #15D99B;">{decl_cause}</strong>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
 
             # Run verification check
             typed_dict = {
                 "name": inputs.get("name"),
                 "model": inputs.get("model"),
-                "age_years": inputs.get("age_years")
+                "age_years": float(inputs.get("age_years", 4.0))
             }
             accident_date = inputs.get("accident_date", date(2026, 6, 15))
             verif = verify_schedule(parsed, typed_dict, accident_date)
             st.session_state.verification_results = verif
 
-            # Checklist matching reference UI Panel 5
+            # Verification checklist
             chk_items_html = []
             for chk in verif.get("checks", []):
                 field_name = chk["field"].capitalize()
@@ -129,29 +141,29 @@ def render():
         st.markdown("""
         <div class="status-banner status-banner-success">
             <span style="font-size: 1.25rem;">✓</span>
-            <div><strong>Vehicle and policy details are valid.</strong> You can now proceed to add workshop repair estimates.</div>
+            <div><strong>Identity and policy details verified successfully.</strong> All declared information matches the active policy schedule.</div>
         </div>
         """, unsafe_allow_html=True)
     elif overall == "review":
         st.markdown("""
         <div class="status-banner status-banner-warning">
             <span style="font-size: 1.25rem;">⚡</span>
-            <div><strong>Some policy details require review.</strong> Differences were noticed in naming or vehicle model, but you can continue.</div>
+            <div><strong>Minor discrepancy noted for surveyor review.</strong> Minor name or vehicle spelling differences were observed, but claim can proceed. If you made an error in your declaration, return to Step 1 to update.</div>
         </div>
         """, unsafe_allow_html=True)
     else:
         st.markdown("""
         <div class="status-banner status-banner-error">
             <span style="font-size: 1.25rem;">⚠️</span>
-            <div><strong>Critical policy inconsistency:</strong> Accident date falls outside policy period or policy does not cover own-damage.</div>
+            <div><strong>Critical policy inconsistency:</strong> Accident date falls outside policy period, or policy type does not cover own-damage. Return to Step 1 to re-intimate your claim.</div>
         </div>
         """, unsafe_allow_html=True)
 
-    mark_step_completed(5, True)
+    mark_step_completed(2, True)
 
     render_nav_controls(
-        prev_step=4,
-        next_step=6,
-        next_label="Proceed to Workshop Estimates ➔",
-        disabled_next=False
+        prev_step=1,
+        next_step=3,
+        next_label="Proceed to Vehicle Image Input ➔",
+        disabled_next=(overall == "problem")
     )

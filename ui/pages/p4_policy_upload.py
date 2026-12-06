@@ -1,12 +1,12 @@
 """
 ui/pages/p4_policy_upload.py
 
-Page 4: Insurance Policy Upload
-- Upload motor insurance schedule PDF
-- Or select from pre-configured sample schedules
+Page 1: Claim Intimation & Policy Upload
+- Claimant identity & accident declaration (FNOL)
+- Upload motor insurance schedule PDF or select pre-configured sample schedule
 - PyMuPDF extraction via documents/schedule_parser.py
-- Document preview & extracted fields review
-- Scanned PDF error handling & navigation to Page 5
+- Extracted schedule details review & verified badge
+- Navigation to Step 2 (Policy Verification)
 """
 
 from datetime import date
@@ -19,7 +19,6 @@ from documents.schedule_parser import parse_schedule, parse_text, ScheduleError
 from rag.retrieve import INSURER_DISPLAY
 
 
-# Pre-built realistic sample schedules for Indian insurers
 SAMPLE_SCHEDULES = {
     "Bajaj General (Sample)": """Bajaj General Insurance Limited
 Private Car Package Policy - Schedule cum Certificate of Insurance
@@ -68,14 +67,110 @@ Add-on Covers : Depreciation Reimbursement, Tyre Protect, Key Replacement
 """
 }
 
+CAUSE_OPTIONS = [
+    "Collision with external object / vehicle while driving",
+    "Collision with external pillar / wall while parking",
+    "Rear-ended by another vehicle in traffic",
+    "Third-party graze / scratch while vehicle was parked",
+    "Hit by flying stone / road debris",
+    "Accidental rollover / ditch collision",
+    "Other external accidental cause"
+]
+
 
 def render():
     render_page_title(
-        step_num=4,
-        title="Insurance Policy Upload",
-        subtitle="Upload your motor insurance policy to extract schedule information"
+        step_num=1,
+        title="Claim Intimation & Policy Upload",
+        subtitle="Declare accident information and upload your motor insurance policy schedule"
     )
 
+    u_input = st.session_state.user_verification_input
+    parsed = st.session_state.parsed_schedule
+
+    # ------------------------------------------------ 1. Claim Intimation Section
+    with st.container(border=True):
+        st.markdown("""
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;">
+            <div class="card-title" style="margin: 0;">
+                <span>📝</span> Claimant & Incident Declaration (FNOL)
+            </div>
+            <span style="font-size: 0.75rem; color: #24C8FF; background: rgba(36,200,255,0.12); padding: 3px 8px; border-radius: 4px; font-weight: 600;">Declared Under Oath</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+        c_fn1, c_fn2 = st.columns(2)
+        with c_fn1:
+            claimant_name = st.text_input(
+                "Claimant / Insured Name",
+                value=u_input.get("name") or (parsed.get("insured_name") if parsed else "Asha Verma"),
+                key="fnol_name",
+                help="Full legal name of the policyholder or authorised driver"
+            )
+            v_model = st.text_input(
+                "Vehicle Make and Model",
+                value=u_input.get("model") or (f"{parsed.get('vehicle_make','')} {parsed.get('vehicle_model','')}".strip() if parsed else "MARUTI SUZUKI SWIFT VXI"),
+                key="fnol_model",
+                help="Make and model of the damaged vehicle"
+            )
+            v_plate = st.text_input(
+                "Vehicle Registration Number",
+                value=u_input.get("plate") or (parsed.get("registration_number") if parsed else "PB10AB1234"),
+                key="fnol_plate",
+                help="Vehicle license plate number"
+            )
+
+        with c_fn2:
+            c_d, c_t = st.columns(2)
+            with c_d:
+                acc_date = st.date_input(
+                    "Accident Date",
+                    value=u_input.get("accident_date", date(2026, 6, 15)),
+                    key="fnol_date"
+                )
+            with c_t:
+                acc_time = st.text_input(
+                    "Accident Time",
+                    value=u_input.get("accident_time", "14:30"),
+                    key="fnol_time"
+                )
+            
+            acc_loc = st.text_input(
+                "Accident Location",
+                value=u_input.get("accident_location", "Sector 18, Noida / Delhi NCR"),
+                key="fnol_loc"
+            )
+            
+            curr_cause = u_input.get("cause", CAUSE_OPTIONS[0])
+            cause_idx = CAUSE_OPTIONS.index(curr_cause) if curr_cause in CAUSE_OPTIONS else 0
+            cause_dmg = st.selectbox(
+                "Cause of Damage",
+                CAUSE_OPTIONS,
+                index=cause_idx,
+                key="fnol_cause"
+            )
+
+        inc_desc = st.text_area(
+            "Brief Incident Description",
+            value=u_input.get("description", "Vehicle grazed external object causing visible panel dent and scratch while manoeuvring."),
+            height=70,
+            key="fnol_desc"
+        )
+
+        # Sync declarations back to session state
+        u_input["name"] = claimant_name
+        u_input["model"] = v_model
+        u_input["plate"] = v_plate
+        u_input["accident_date"] = acc_date
+        u_input["accident_time"] = acc_time
+        u_input["accident_location"] = acc_loc
+        u_input["cause"] = cause_dmg
+        u_input["description"] = inc_desc
+        st.session_state.user_verification_input = u_input
+
+    st.markdown("<div style='margin-top: 1.25rem;'></div>", unsafe_allow_html=True)
+
+    # ------------------------------------------------ 2. Policy Schedule Upload & Preview
     col_upload, col_preview = st.columns([1, 1])
 
     with col_upload:
@@ -103,7 +198,7 @@ def render():
                             st.session_state.parsed_schedule = parsed
                             st.session_state.policy_source_label = uploaded_pdf.name
                             invalidate_policy_dependents()
-                            mark_step_completed(4, True)
+                            mark_step_completed(1, True)
                             st.success(f"Successfully parsed {uploaded_pdf.name}!")
                             st.rerun()
                         except ScheduleError as se:
@@ -136,7 +231,7 @@ def render():
                     st.session_state.parsed_schedule = parsed
                     st.session_state.policy_source_label = sample_choice
                     invalidate_policy_dependents()
-                    mark_step_completed(4, True)
+                    mark_step_completed(1, True)
                     st.success(f"Loaded and extracted {sample_choice}!")
                     st.rerun()
 
@@ -159,13 +254,13 @@ def render():
                 </div>
                 """, unsafe_allow_html=True)
 
-                # Editable Form fields matching reference UI
+                # Form fields matching reference UI
                 c_r1, c_r2 = st.columns(2)
                 with c_r1:
                     p_num = st.text_input("Policy Number", value=parsed.get("policy_number") or "OG-26-1234-5678-00000001", key="p4_edit_pnum")
                     i_name = st.text_input("Policyholder Name", value=parsed.get("insured_name") or "Asha Verma", key="p4_edit_name")
-                    v_model = st.text_input("Vehicle Make & Model", value=f"{parsed.get('vehicle_make','') or ''} {parsed.get('vehicle_model','') or ''}".strip() or "MARUTI SUZUKI SWIFT VXI", key="p4_edit_model")
-                    v_plate = st.text_input("Registration Plate", value=parsed.get("registration_number") or "PB10AB1234", key="p4_edit_plate")
+                    v_mdl = st.text_input("Vehicle Make & Model", value=f"{parsed.get('vehicle_make','') or ''} {parsed.get('vehicle_model','') or ''}".strip() or "MARUTI SUZUKI SWIFT VXI", key="p4_edit_model")
+                    v_plt = st.text_input("Registration Plate", value=parsed.get("registration_number") or "PB10AB1234", key="p4_edit_plate")
 
                 with c_r2:
                     idv_val = st.number_input("Insured Declared Value (IDV) ₹", value=float(parsed.get("idv") or 525000.0), step=10000.0, key="p4_edit_idv")
@@ -184,7 +279,7 @@ def render():
                 </div>
                 """, unsafe_allow_html=True)
 
-                # Update session state with any user adjustments
+                # Update session state with adjustments
                 parsed["policy_number"] = p_num
                 parsed["insured_name"] = i_name
                 parsed["idv"] = idv_val
@@ -200,9 +295,12 @@ def render():
                 """, unsafe_allow_html=True)
 
     has_policy = (st.session_state.parsed_schedule is not None)
+    if has_policy:
+        mark_step_completed(1, True)
+
     render_nav_controls(
-        prev_step=3,
-        next_step=5 if has_policy else None,
+        prev_step=None,
+        next_step=2 if has_policy else None,
         next_label="Proceed to Policy Verification ➔",
         disabled_next=not has_policy
     )

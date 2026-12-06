@@ -4,12 +4,12 @@ app.py
 AI-Powered Automobile Damage Detection and Insurance Claim Assistant
 Main Application Router & Multi-Page Layout Manager
 
-Recreates the 10-step reference UI architecture:
-1. Vehicle Image Input
-2. Analyzing Image with YOLO26m
-3. Detection Results
-4. Insurance Policy Upload
-5. Policy Verification
+Recreates the reordered 10-step reference UI architecture:
+1. Claim Intimation & Policy Upload
+2. Policy Verification
+3. Vehicle Image Input
+4. Damage Detection (YOLO26m-seg at 960x960)
+5. Detection Results
 6. Workshop Repair Estimates
 7. Relevant Policy Clauses (RAG)
 8. Insurance Claim Estimation
@@ -38,13 +38,21 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Import UI modular components
+# Import and dynamically reload core UI modules so updates reflect immediately
+import importlib
+import ui.state
+import ui.navigation
+import ui.styles
+
+importlib.reload(ui.state)
+importlib.reload(ui.navigation)
+importlib.reload(ui.styles)
+
 from ui.styles import get_css
 from ui.state import init_session_state
 from ui.navigation import render_app_header, render_sidebar
 
 # Import individual page renderers
-import importlib
 from ui.pages import (
     p1_vehicle_input,
     p2_damage_detection,
@@ -85,13 +93,13 @@ render_app_header()
 # Render persistent left sidebar with the 10 workflow steps
 render_sidebar()
 
-# Page Routing based on active step
+# Page Routing based on active step (Reordered: 1. Policy & Intimation -> 2. Verification -> 3. Vehicle Image -> 4. Detection -> 5. Results -> 6..10)
 PAGE_ROUTERS = {
-    1: p1_vehicle_input.render,
-    2: p2_damage_detection.render,
-    3: p3_detection_results.render,
-    4: p4_policy_upload.render,
-    5: p5_policy_verification.render,
+    1: p4_policy_upload.render,
+    2: p5_policy_verification.render,
+    3: p1_vehicle_input.render,
+    4: p2_damage_detection.render,
+    5: p3_detection_results.render,
     6: p6_workshop_estimates.render,
     7: p7_policy_retrieval.render,
     8: p8_claim_estimation.render,
@@ -100,7 +108,7 @@ PAGE_ROUTERS = {
 }
 
 active_step = st.session_state.current_step
-renderer = PAGE_ROUTERS.get(active_step, p1_vehicle_input.render)
+renderer = PAGE_ROUTERS.get(active_step, p4_policy_upload.render)
 
 # Render selected page
 renderer()

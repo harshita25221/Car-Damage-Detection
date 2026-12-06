@@ -781,5 +781,370 @@ def get_css() -> str:
             min-width: 100% !important;
         }
     }
+    /* =========================================================================
+       13. Floating Conversational AI Insurance Surveyor Chatbot
+       ========================================================================= */
+    /* Floating Launcher Button */
+    .st-key-surveyor_launcher_btn,
+    .st-key-surveyor_chat_launcher {
+        position: fixed !important;
+        bottom: 28px !important;
+        right: 28px !important;
+        z-index: 999999 !important;
+        width: 64px !important;
+        height: 64px !important;
+    }
+    .st-key-surveyor_launcher_btn button,
+    .st-key-surveyor_chat_launcher button {
+        width: 64px !important;
+        height: 64px !important;
+        min-width: 64px !important;
+        min-height: 64px !important;
+        border-radius: 50% !important;
+        background: linear-gradient(135deg, #1677FF 0%, #8B3DFF 100%) !important;
+        border: 2px solid rgba(36, 200, 255, 0.6) !important;
+        box-shadow: 0 8px 25px rgba(22, 119, 255, 0.55), 0 0 25px rgba(139, 61, 255, 0.45) !important;
+        color: #FFFFFF !important;
+        font-size: 1.7rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        cursor: pointer !important;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .st-key-surveyor_launcher_btn button:hover,
+    .st-key-surveyor_chat_launcher button:hover {
+        transform: scale(1.1) translateY(-3px) !important;
+        box-shadow: 0 12px 35px rgba(22, 119, 255, 0.75), 0 0 35px rgba(36, 200, 255, 0.7) !important;
+        border-color: #24C8FF !important;
+    }
+
+    /* Floating Chat Window Overlay */
+    .st-key-surveyor_chat_window {
+        position: fixed !important;
+        bottom: 24px !important;
+        right: 28px !important;
+        width: 440px !important;
+        max-width: calc(100vw - 32px) !important;
+        height: 620px !important;
+        max-height: calc(100vh - 45px) !important;
+        z-index: 1000000 !important;
+        background: #0D1B30 !important;
+        border: 1px solid rgba(36, 200, 255, 0.4) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(36, 200, 255, 0.25) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+        animation: surveyorSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    @keyframes surveyorSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* Header styling */
+    .surveyor-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: linear-gradient(180deg, #071426 0%, #0A1B33 100%);
+        border-bottom: 1px solid rgba(36, 200, 255, 0.18);
+    }
+    .surveyor-header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .surveyor-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1677FF 0%, #8B3DFF 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        box-shadow: 0 0 10px rgba(36, 200, 255, 0.4);
+    }
+    .surveyor-title-text {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #F4F7FF;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+    }
+    .surveyor-status-indicator {
+        font-size: 0.72rem;
+        color: #15D99B;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 500;
+    }
+    .surveyor-ctrl-btn button {
+        background: transparent !important;
+        border: none !important;
+        color: #9AAEC9 !important;
+        font-size: 0.95rem !important;
+        padding: 2px 6px !important;
+        min-height: 28px !important;
+        height: 28px !important;
+        border-radius: 6px !important;
+        transition: all 0.2s ease !important;
+    }
+    .surveyor-ctrl-btn button:hover {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: #F4F7FF !important;
+    }
+    .surveyor-close-btn button:hover {
+        background: rgba(255, 93, 112, 0.15) !important;
+        color: #FF5D70 !important;
+    }
+
+    /* Message Bubbles */
+    .surveyor-msg-wrap {
+        display: flex;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    .surveyor-msg-wrap.user {
+        justify-content: flex-end;
+    }
+    .surveyor-msg-wrap.assistant {
+        justify-content: flex-start;
+    }
+    .surveyor-bubble-user {
+        background: linear-gradient(135deg, #1677FF 0%, #24C8FF 100%);
+        color: #FFFFFF;
+        padding: 9px 13px;
+        border-radius: 14px 14px 2px 14px;
+        font-size: 0.82rem;
+        line-height: 1.45;
+        max-width: 84%;
+        box-shadow: 0 4px 12px rgba(22, 119, 255, 0.25);
+        word-break: break-word;
+    }
+    .surveyor-bubble-ai {
+        background: #0B1728;
+        border: 1px solid rgba(36, 200, 255, 0.2);
+        border-left: 3px solid #24C8FF;
+        color: #E2EEFF;
+        padding: 10px 13px;
+        border-radius: 14px 14px 14px 2px;
+        font-size: 0.81rem;
+        line-height: 1.48;
+        max-width: 90%;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        word-break: break-word;
+    }
+    .surveyor-bubble-ai strong {
+        color: #24C8FF;
+    }
+    .surveyor-bubble-ai em {
+        color: #BDE4FF;
+    }
+    .surveyor-bubble-ai p {
+        margin: 0 0 8px 0;
+    }
+    .surveyor-bubble-ai p:last-child {
+        margin-bottom: 0;
+    }
+    .surveyor-bubble-ai h1, 
+    .surveyor-bubble-ai h2, 
+    .surveyor-bubble-ai h3, 
+    .surveyor-bubble-ai h4 {
+        color: #24C8FF;
+        margin-top: 8px;
+        margin-bottom: 6px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .surveyor-bubble-ai ul, 
+    .surveyor-bubble-ai ol {
+        margin: 6px 0 8px 0;
+        padding-left: 20px;
+    }
+    .surveyor-bubble-ai li {
+        margin-bottom: 4px;
+        line-height: 1.45;
+    }
+    .surveyor-bubble-ai hr {
+        border: none;
+        border-top: 1px solid rgba(36, 200, 255, 0.2);
+        margin: 8px 0;
+    }
+    .surveyor-cite-pill {
+        color: #24C8FF !important;
+        font-weight: 700 !important;
+        background: rgba(36, 200, 255, 0.14) !important;
+        padding: 1px 6px !important;
+        border-radius: 4px !important;
+        font-size: 0.74rem !important;
+        border: 1px solid rgba(36, 200, 255, 0.28) !important;
+        display: inline-block !important;
+        vertical-align: middle !important;
+    }
+
+    /* Scrollable Responsive Table Wrapper for Chatbot */
+    .surveyor-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid rgba(36, 200, 255, 0.25);
+        background: #071426;
+        -webkit-overflow-scrolling: touch;
+    }
+    .surveyor-table-wrap::-webkit-scrollbar {
+        height: 6px;
+    }
+    .surveyor-table-wrap::-webkit-scrollbar-track {
+        background: #0B1728;
+    }
+    .surveyor-table-wrap::-webkit-scrollbar-thumb {
+        background: rgba(36, 200, 255, 0.35);
+        border-radius: 3px;
+    }
+    .surveyor-table-wrap::-webkit-scrollbar-thumb:hover {
+        background: rgba(36, 200, 255, 0.6);
+    }
+
+    /* Modern Table Styling */
+    .surveyor-bubble-ai table {
+        width: 100%;
+        min-width: 320px;
+        border-collapse: collapse;
+        font-size: 0.76rem;
+        line-height: 1.4;
+        color: #E2EEFF;
+        margin: 0;
+    }
+    .surveyor-bubble-ai th {
+        background: linear-gradient(135deg, rgba(22, 119, 255, 0.25) 0%, rgba(139, 61, 255, 0.25) 100%);
+        color: #24C8FF;
+        font-weight: 700;
+        padding: 8px 10px;
+        border-bottom: 2px solid rgba(36, 200, 255, 0.35);
+        border-right: 1px solid rgba(36, 200, 255, 0.15);
+        text-align: left;
+        font-size: 0.76rem;
+        white-space: nowrap;
+    }
+    .surveyor-bubble-ai td {
+        padding: 7px 10px;
+        border-bottom: 1px solid rgba(36, 200, 255, 0.12);
+        border-right: 1px solid rgba(36, 200, 255, 0.08);
+        vertical-align: top;
+        font-size: 0.75rem;
+    }
+    .surveyor-bubble-ai tr:last-child td {
+        border-bottom: none;
+    }
+    .surveyor-bubble-ai td:last-child, 
+    .surveyor-bubble-ai th:last-child {
+        border-right: none;
+    }
+    .surveyor-bubble-ai tr:nth-child(even) td {
+        background: rgba(255, 255, 255, 0.02);
+    }
+    .surveyor-bubble-ai tr:hover td {
+        background: rgba(36, 200, 255, 0.06);
+    }
+
+    /* Suggested Question Pills */
+    .surveyor-pill-title {
+        font-size: 0.74rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #24C8FF;
+        margin-top: 6px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .surveyor-pill-btn button {
+        background: rgba(36, 200, 255, 0.07) !important;
+        border: 1px solid rgba(36, 200, 255, 0.25) !important;
+        color: #BDE4FF !important;
+        font-size: 0.76rem !important;
+        font-weight: 500 !important;
+        padding: 6px 10px !important;
+        border-radius: 10px !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        line-height: 1.35 !important;
+        transition: all 0.2s ease !important;
+    }
+    .surveyor-pill-btn button:hover {
+        background: rgba(36, 200, 255, 0.18) !important;
+        border-color: #24C8FF !important;
+        color: #FFFFFF !important;
+        transform: translateX(3px) !important;
+        box-shadow: 0 2px 8px rgba(36, 200, 255, 0.25) !important;
+    }
+
+    /* Input Form Area */
+    .surveyor-input-form {
+        background: #071426;
+        border-top: 1px solid rgba(36, 200, 255, 0.18);
+        padding: 8px 12px;
+    }
+    .surveyor-input-form .stTextInput input {
+        background: #0D1B30 !important;
+        border: 1px solid rgba(36, 200, 255, 0.25) !important;
+        border-radius: 20px !important;
+        color: #F4F7FF !important;
+        font-size: 0.81rem !important;
+        padding: 6px 14px !important;
+    }
+    .surveyor-input-form .stTextInput input:focus {
+        border-color: #24C8FF !important;
+        box-shadow: 0 0 10px rgba(36, 200, 255, 0.3) !important;
+    }
+    .surveyor-send-btn button {
+        background: linear-gradient(135deg, #1677FF 0%, #8B3DFF 100%) !important;
+        border: none !important;
+        color: #FFFFFF !important;
+        border-radius: 20px !important;
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        transition: all 0.2s ease !important;
+    }
+    .surveyor-send-btn button:hover {
+        transform: scale(1.05) !important;
+        box-shadow: 0 4px 12px rgba(22, 119, 255, 0.4) !important;
+    }
+
+    @media (max-width: 600px) {
+        .st-key-surveyor_chat_window {
+            right: 8px !important;
+            bottom: 8px !important;
+            width: calc(100vw - 16px) !important;
+            height: calc(100vh - 20px) !important;
+            max-height: calc(100vh - 20px) !important;
+            border-radius: 12px !important;
+        }
+        .st-key-surveyor_chat_launcher {
+            right: 14px !important;
+            bottom: 14px !important;
+        }
+    }
     </style>
     """

@@ -1,0 +1,30 @@
+# Virtual environments
+venv/
+newvenv/
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & local runtime configs
+.env
+.env.*
+.streamlit/secrets.toml
+.yolo/
+
+# Local backups & scratch scripts
+.backup_pre_chatbot/
+.backup_pre_reorder_ui/
+.backup_pre_reorder_app.py
+scratch/
+
+# Duplicate Windows junction target (llm/ is tracked as the canonical package)
+llms/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

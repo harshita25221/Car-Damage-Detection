@@ -1,0 +1,8 @@
+file,insurer,insurer_display,doc_type,uin,source_url,download_date
+data/policies/bajaj_general/wording.pdf,bajaj_general,Bajaj General Insurance (formerly Bajaj Allianz),wording,IRDAN113RP0025V01200102,https://www.bajajallianz.com/motor-insurance/motor-insurance-documents.html,2026-10-28
+data/policies/bajaj_general/addon_covers.pdf,bajaj_general,Bajaj General Insurance (formerly Bajaj Allianz),addon,IRDAN113RP0025V01200102,https://bajajallianz.com/download-documents/motor-insurance/add-on/Private-Car-Package-Policy-Add-on-Covers.pdf,2026-10-28
+data/policies/tata_aig/wording.pdf,tata_aig,Tata AIG General Insurance,wording,IRDAN108RP0002V01200001,https://www.tataaig.com/s3/Auto-secure-private-car-package-policy_09c3cec8fe.pdf,2026-10-28
+data/policies/tata_aig/cis.pdf,tata_aig,Tata AIG General Insurance,cis,IRDAN108RPMT0002V02200001,https://tataaig.com/s3/auto_secure_private_car_package_policy_cis_5af461c4e5.pdf,2026-10-28
+data/policies/shriram_general/wording.pdf,shriram_general,Shriram General Insurance,wording,IRDAN137RP0016V01200809,https://cdn.shriramgi.com/webassets/blogs/Policy_Wording_Private_Car_Package_Policy_1759141923.pdf,2026-10-28
+data/policies/icici_lombard/wording.pdf,icici_lombard,ICICI Lombard General Insurance,wording,IRDAN115RP0017V01200102,https://www.americanexpress.com/content/dam/amex/in/Insurance/car-insurance-policy-wordings-icici.pdf,2026-10-28
+data/policies/iffco_tokio/wording.pdf,iffco_tokio,IFFCO-Tokio General Insurance,wording, IRDAN106P0015V01200102 ,https://www.iffcotokio.co.in/policy-wordings,2026-10-30

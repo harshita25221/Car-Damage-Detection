@@ -1,11 +1,11 @@
 """
 ui/pages/p2_damage_detection.py
 
-Page 2: Analyzing Vehicle Damage with YOLO26m
+Page 4: Analyzing Vehicle Damage with YOLO26m
 - Left: Car preview card
 - Right: Real execution stage checklist, waveform graphic, run button
 - Runs detector.detect() at 960x960 using models/best_cardd_yolo26m_960_seg.pt
-- Transitions to Page 3
+- Transitions to Step 5 (Detection Results)
 """
 
 import time
@@ -21,14 +21,14 @@ from vision.detector import detect, MODEL_PATH, CONF, IMGSZ
 
 def render():
     render_page_title(
-        step_num=2,
+        step_num=4,
         title="Analyzing Image with YOLO26m",
         subtitle="Detecting and segmenting car damages at 960 × 960 resolution..."
     )
 
     if st.session_state.original_image_rgb is None:
-        st.warning("⚠️ No vehicle image has been selected yet. Please return to Step 1.")
-        render_nav_controls(prev_step=1, next_step=None)
+        st.warning("⚠️ No vehicle image has been selected yet. Please return to Step 3.")
+        render_nav_controls(prev_step=3, next_step=None)
         return
 
     col_img, col_status = st.columns([1, 1])
@@ -100,8 +100,8 @@ def render():
 
                         st.session_state.damage_report = rep
                         st.session_state.annotated_image_rgb = cv2.cvtColor(annotated_bgr, cv2.COLOR_BGR2RGB)
-                        mark_step_completed(2, True)
-                        mark_step_completed(3, True)
+                        mark_step_completed(4, True)
+                        mark_step_completed(5, True)
 
                         st.success("Damage detection completed successfully!")
                         st.rerun()
@@ -124,8 +124,8 @@ def render():
             """, unsafe_allow_html=True)
 
     render_nav_controls(
-        prev_step=1,
-        next_step=3 if has_results else None,
+        prev_step=3,
+        next_step=5 if has_results else None,
         next_label="View Detection Results ➔",
         disabled_next=not has_results
     )

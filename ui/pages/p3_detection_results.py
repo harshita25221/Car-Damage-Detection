@@ -1,12 +1,12 @@
 """
 ui/pages/p3_detection_results.py
 
-Page 3: Detection Results
+Page 5: Detection Results
 - Side-by-side: Original Image vs Predicted Segmentation Mask
 - 4 Metric Cards: Total Damages, Highest Confidence, Total Damage Area, Overall Severity
 - Detailed Damage Instances Table with bounding boxes & severity badges
 - Responsive horizontal scroll wrapper
-- Navigation to Page 4 (Policy Upload)
+- Navigation to Step 6 (Workshop Repair Estimates)
 """
 
 import streamlit as st
@@ -16,14 +16,14 @@ from ui.state import mark_step_completed
 
 def render():
     render_page_title(
-        step_num=3,
+        step_num=5,
         title="Detection Results",
         subtitle="Detected damages with segmentation masks, severity and confidence"
     )
 
     if st.session_state.damage_report is None or st.session_state.annotated_image_rgb is None:
-        st.warning("⚠️ No detection results available yet. Please run damage detection in Step 2.")
-        render_nav_controls(prev_step=2, next_step=None)
+        st.warning("⚠️ No detection results available yet. Please run damage detection in Step 4.")
+        render_nav_controls(prev_step=4, next_step=None)
         return
 
     rep = st.session_state.damage_report
@@ -132,11 +132,11 @@ def render():
     )
     st.markdown(card_html, unsafe_allow_html=True)
 
-    mark_step_completed(3, True)
+    mark_step_completed(5, True)
 
     render_nav_controls(
-        prev_step=2,
-        next_step=4,
-        next_label="Continue to Policy Upload ➔",
+        prev_step=4,
+        next_step=6,
+        next_label="Continue to Workshop Estimates ➔",
         disabled_next=False
     )
